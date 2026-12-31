@@ -130,6 +130,13 @@ export const cardStyles = css`
     overflow: hidden;
   }
 
+  .camera-feed ha-camera-stream {
+    display: block;
+    width: 100%;
+    height: 100%;
+    --video-max-height: 100%;
+  }
+
   .offline-message {
     width: 100%;
     aspect-ratio: 16 / 9;
