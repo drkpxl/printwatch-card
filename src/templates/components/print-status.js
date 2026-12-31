@@ -21,6 +21,10 @@ export const printStatusTemplate = (entities, config) => {
   const hasCoverImage = entities.cover_image_entity && 
     config.hass.states[entities.cover_image_entity]?.attributes?.entity_picture;
 
+  // Only show print controls whose button entities exist (not every printer/integration exposes them)
+  const hasPauseControl = entities.isPaused ? !!entities.resume_button_entity : !!entities.pause_button_entity;
+  const hasStopControl = !!entities.stop_button_entity;
+
   return html`
     <div class="print-status">
       <div class="print-preview">
@@ -46,22 +50,28 @@ export const printStatusTemplate = (entities, config) => {
             ` : ''}
           </div>
 
-          <div class="controls">
-            <button 
-              class="btn btn-pause" 
-              @click=${config.onPause}
-            >
-              ${entities.isPaused ? 
-                localize.t('controls.resume') : 
-                localize.t('controls.pause')}
-            </button>
-            <button 
-              class="btn btn-stop"
-              @click=${config.onStop}
-            >
-              ${localize.t('controls.stop')}
-            </button>
-          </div>
+          ${hasPauseControl || hasStopControl ? html`
+            <div class="controls">
+              ${hasPauseControl ? html`
+                <button 
+                  class="btn btn-pause" 
+                  @click=${config.onPause}
+                >
+                  ${entities.isPaused ? 
+                    localize.t('controls.resume') : 
+                    localize.t('controls.pause')}
+                </button>
+              ` : ''}
+              ${hasStopControl ? html`
+                <button 
+                  class="btn btn-stop"
+                  @click=${config.onStop}
+                >
+                  ${localize.t('controls.stop')}
+                </button>
+              ` : ''}
+            </div>
+          ` : ''}
         </div>
       </div>
     </div>
