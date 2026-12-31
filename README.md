@@ -71,6 +71,7 @@ Add the card to your dashboard with this basic configuration:
 type: custom:printwatch-card
 printer_name: P1S
 camera_refresh_rate: 1000  # Refresh rate in milliseconds (1 second)
+camera_view: auto  # Optional: 'live' streams a camera.* entity as video; 'auto' (default) refreshes still images
 print_status_entity: sensor.p1s_print_status
 current_stage_entity: sensor.p1s_current_stage
 task_name_entity: sensor.p1s_task_name

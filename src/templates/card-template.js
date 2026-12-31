@@ -42,7 +42,12 @@ export const cardTemplate = (context) => {
     currentStage: entities.currentStage,
     entityPicture: hass.states[entities.camera_entity]?.attributes?.entity_picture,
     onError: context.handleImageError,
-    onLoad: context.handleImageLoad
+    onLoad: context.handleImageLoad,
+    hass,
+    // camera_view: live streams camera.* entities; anything else keeps the refreshed still image
+    liveStateObj: context.cameraView === 'live' && entities.camera_entity?.startsWith('camera.')
+      ? hass.states[entities.camera_entity]
+      : undefined
   };
 
   return html`
