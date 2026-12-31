@@ -240,6 +240,8 @@ export const cardStyles = css`
     margin-bottom: 32px;
     padding-bottom: 32px;
     position: relative;
+    /* lets .temp-value scale with the card width (cqi units) */
+    container-type: inline-size;
   }
 
   .temperatures::after {
@@ -260,7 +262,8 @@ export const cardStyles = css`
     flex-direction: column;
     align-items: center;
     cursor: pointer;
-    padding: 12px;
+    min-width: 0;
+    padding: 12px 8px;
     border-radius: 12px;
     transition: background-color 0.2s ease;
     -webkit-tap-highlight-color: transparent;
@@ -276,9 +279,13 @@ export const cardStyles = css`
   }
 
   .temp-value {
-    font-size: 32px;
+    /* 32px as before; shrinks on narrow cards so the three values fit in equal columns */
+    font-size: min(32px, 8cqi);
+    white-space: nowrap;
     font-weight: 500;
     margin-bottom: 4px;
+    /* equal-width digits so the row doesn't shift when a temperature changes (e.g. 220 -> 221) */
+    font-variant-numeric: tabular-nums;
   }
 
   /* Dialog Styles */
